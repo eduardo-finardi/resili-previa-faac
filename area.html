@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resili | Área do cliente (demonstração)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b0e2c;--navy2:#141847;--ink:#151a45;--cyan:#37c3f0;--paper:#f4f7fb;--muted:#5b6285;--line:#e2e7f2}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;min-height:100vh}
+h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+.aviso{background:#ffefc2;color:#4a3a00;font-size:13px;text-align:center;padding:6px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.18em;font-size:19px}
+.btn{background:var(--cyan);color:var(--navy);font:600 15px Inter,system-ui,sans-serif;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+label{font-size:13px;font-weight:600;display:grid;gap:5px}
+input,select,textarea{font:inherit;font-weight:400;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);width:100%;color:var(--muted)}
+.entrar{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 32px)}
+.marca{background:radial-gradient(700px 500px at 70% 30%,#1d2a7a,transparent 65%),var(--navy);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.marca h2{font-size:clamp(24px,3vw,36px);max-width:16ch}
+.marca p{color:#c9cdea;margin-top:12px;max-width:40ch}
+.caixa{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.cartao{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;width:min(380px,100%);display:grid;gap:14px}
+.cartao small,.nota{color:var(--muted);font-size:13px}
+.voltar{font-size:14px;color:#1a7fb0;text-align:center}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 32px)}
+aside{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:6px}
+aside .logo{padding:0 8px 22px}
+aside button,aside a{font:500 14px Inter,system-ui,sans-serif;text-align:left;background:none;border:0;color:#c9cdea;padding:10px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+aside button[aria-current="page"]{background:var(--navy2);color:#fff;box-shadow:inset 3px 0 0 var(--cyan)}
+aside .sair{margin-top:auto}
+main{padding:32px;min-width:0}
+h1{font-size:26px}
+.sub{color:var(--muted);margin-bottom:22px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.bloco{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.grade .bloco{margin:0}
+.grade b{display:block;font:700 30px Sora,system-ui,sans-serif}
+.grade span{color:var(--muted);font-size:14px}
+.bloco h3{font-size:16px;margin-bottom:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.item small{display:block;color:var(--muted)}
+.st{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap;background:#e6f6fd;color:#0d6288}
+.st.ok{background:#e3f7ec;color:#17703f}.st.es{background:#fff2d6;color:#835b00}
+.barra{height:8px;background:var(--line);border-radius:9px;margin:10px 0 4px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#2b3cc0,var(--cyan))}
+.novo{display:grid;gap:12px;max-width:520px}
+.novo .btn{justify-self:start}
+@media(max-width:800px){
+ .entrar{grid-template-columns:1fr}.marca{padding:28px 20px}
+ .app{grid-template-columns:1fr;align-content:start}
+ aside{flex-direction:row;flex-wrap:wrap;padding:14px 12px}
+ aside .logo{width:100%;padding:0 4px 8px}
+ aside .sair{margin:0}
+ main{padding:20px}
+ .grade{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="aviso">Demonstração. Dados fictícios; nenhum login ou senha é pedido ou enviado.</div>
+
+<div class="entrar" id="entrar">
+  <div class="marca">
+    <a class="logo" href="index.html">RESILI</a>
+    <div>
+      <h2>Acompanhe seu sistema em um só lugar.</h2>
+      <p>Chamados, andamento dos projetos e o que está esperando a sua aprovação.</p>
+    </div>
+    <span></span>
+  </div>
+  <div class="caixa">
+    <div class="cartao">
+      <h1>Área do cliente</h1>
+      <small>Na demonstração os campos vêm preenchidos e bloqueados.</small>
+      <label>E-mail<input value="voce@suaempresa.exemplo" readonly></label>
+      <label>Senha<input value="••••••••" readonly></label>
+      <button class="btn" type="button" id="btEntrar">Entrar na demonstração</button>
+      <span class="nota">No site real: senha própria, "esqueci minha senha" e conexão segura (HTTPS).</span>
+      <a class="voltar" href="index.html">← Voltar ao site</a>
+    </div>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside>
+    <span class="logo">RESILI</span>
+    <button type="button" data-tela="visao" aria-current="page">Visão geral</button>
+    <button type="button" data-tela="chamados">Chamados</button>
+    <button type="button" data-tela="projetos">Projetos</button>
+    <button type="button" data-tela="novo">Abrir chamado</button>
+    <button type="button" class="sair" id="btSair">Sair</button>
+  </aside>
+  <main>
+    <section data-nome="visao">
+      <h1>Olá, Empresa Exemplo</h1>
+      <p class="sub">O que está acontecendo com os seus sistemas.</p>
+      <div class="grade">
+        <div class="bloco"><b>2</b><span>chamados abertos</span></div>
+        <div class="bloco"><b>1</b><span>aprovação esperando você</span></div>
+        <div class="bloco"><b>1</b><span>projeto em andamento</span></div>
+      </div>
+      <div class="bloco">
+        <h3>Esperando você</h3>
+        <div class="item"><div>Telas do aplicativo de entregas<small>Protótipo para aprovar</small></div><span class="st es">Aprovar</span></div>
+      </div>
+      <div class="bloco">
+        <h3>Últimas atualizações</h3>
+        <div class="item"><div>Relatório mensal saindo duplicado<small>Chamado 104 · correção publicada</small></div><span class="st ok">Resolvido</span></div>
+        <div class="item"><div>Incluir filtro por filial<small>Chamado 107 · em desenvolvimento</small></div><span class="st">Em andamento</span></div>
+      </div>
+    </section>
+    <section data-nome="chamados" hidden>
+      <h1>Chamados</h1>
+      <p class="sub">Cada pedido com situação e histórico.</p>
+      <div class="bloco">
+        <div class="item"><div>108 · Novo usuário sem acesso<small>Aberto hoje</small></div><span class="st es">Aguardando</span></div>
+        <div class="item"><div>107 · Incluir filtro por filial<small>Aberto há 3 dias</small></div><span class="st">Em andamento</span></div>
+        <div class="item"><div>104 · Relatório mensal saindo duplicado<small>Encerrado na semana passada</small></div><span class="st ok">Resolvido</span></div>
+      </div>
+    </section>
+    <section data-nome="projetos" hidden>
+      <h1>Projetos</h1>
+      <p class="sub">Etapa atual de cada entrega.</p>
+      <div class="bloco">
+        <h3>Aplicativo de entregas</h3>
+        <span class="st">Protótipo</span>
+        <div class="barra"><i style="width:35%"></i></div>
+        <div class="item"><div>Diagnóstico</div><span class="st ok">Concluído</span></div>
+        <div class="item"><div>Protótipo</div><span class="st es">Aguardando aprovação</span></div>
+        <div class="item"><div>Entregas curtas</div><span class="st">A seguir</span></div>
+      </div>
+    </section>
+    <section data-nome="novo" hidden>
+      <h1>Abrir chamado</h1>
+      <p class="sub">Na demonstração o envio está desligado.</p>
+      <div class="bloco novo">
+        <label>Sistema<select disabled><option>Gestão de pedidos</option></select></label>
+        <label>Urgência<select disabled><option>Normal</option></select></label>
+        <label>O que aconteceu?<textarea rows="4" readonly>Exemplo: ao salvar o pedido aparece uma mensagem de erro.</textarea></label>
+        <button class="btn" type="button" disabled>Enviar (desativado)</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), todos = s => document.querySelectorAll(s);
+function logado(sim){ $('#entrar').hidden = sim; $('#app').hidden = !sim; scrollTo(0,0); }
+function abrir(nome){
+  todos('section[data-nome]').forEach(s => s.hidden = s.dataset.nome !== nome);
+  todos('[data-tela]').forEach(b => b.dataset.tela === nome ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+}
+$('#btEntrar').onclick = () => { abrir('visao'); logado(true); };
+$('#btSair').onclick = () => logado(false);
+todos('[data-tela]').forEach(b => b.onclick = () => abrir(b.dataset.tela));
+</script>
+</body>
+</html>

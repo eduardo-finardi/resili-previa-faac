@@ -71,13 +71,13 @@ input,textarea,select{font:inherit;font-weight:400;padding:11px 13px;border:1px 
 footer{background:var(--navy);color:#9aa0c8;font-size:14px;padding:36px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){
- nav{display:none}header .btn{margin-left:auto}
+ nav{display:none}header .entrar{margin-left:auto}
  .hero .wrap,.contato{grid-template-columns:1fr}
  .hero .wrap{padding:64px 0 72px}
  .g4,.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}
  section{padding:64px 0}
 }
-@media(max-width:560px){.g4,.g2{grid-template-columns:1fr}header .btn{display:none}}
+@media(max-width:560px){.g4,.g2{grid-template-columns:1fr}header .falar{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -94,9 +94,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </svg>RESILI
     </a>
     <nav>
-      <a href="#solucoes">Soluções</a><a href="#metodo">Como trabalhamos</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a><a href="#contato">Área do cliente</a>
+      <a href="#solucoes">Soluções</a><a href="#metodo">Como trabalhamos</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a>
     </nav>
-    <a class="btn sm" href="#contato">Falar com a Resili</a>
+    <a class="btn sm ghost entrar" href="area.html">Área do cliente</a>
+    <a class="btn sm falar" href="#contato">Falar com a Resili</a>
   </div>
 </header>
 
