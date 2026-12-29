@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resili | Prévia do novo site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b0e2c;--navy2:#141847;--ink:#151a45;--cyan:#37c3f0;--cyan2:#8fe0fb;--paper:#f4f7fb;--muted:#5b6285;--line:#e2e7f2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.aviso{background:#ffefc2;color:#4a3a00;font-size:13px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,14,44,.88);backdrop-filter:blur(12px);color:#fff}
+header .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.18em;font-size:19px}
+nav{margin-left:auto;display:flex;gap:26px;font-size:15px;color:#c9cdea}
+nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--cyan);color:var(--navy);font-weight:600;border:0;border-radius:999px;padding:13px 24px;font-size:15px;font-family:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(55,195,240,.35)}
+.btn.sm{padding:9px 18px;font-size:14px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.hero{background:radial-gradient(900px 500px at 80% 20%,#1d2a7a 0,transparent 60%),var(--navy);color:#fff;position:relative;overflow:hidden}
+.ondas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.ondas path{fill:none;stroke:var(--cyan);stroke-width:1.2;stroke-dasharray:260 900;animation:fluir 9s linear infinite}
+.ondas path:nth-child(2){animation-delay:-3s;stroke:#5a6cff}
+.ondas path:nth-child(3){animation-delay:-6s;opacity:.6}
+@keyframes fluir{to{stroke-dashoffset:-1160}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:96px 0 110px}
+.tag{display:inline-block;color:var(--cyan2);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:700;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--cyan)}
+.hero p{color:#c9cdea;font-size:18px;margin:22px 0 32px;max-width:52ch}
+.acoes{display:flex;gap:14px;flex-wrap:wrap}
+.painel{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.painel small{color:#9aa0c8}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.ok{color:#7ef0b4;font-size:12px;font-weight:600;white-space:nowrap}
+.barras{display:flex;align-items:flex-end;gap:7px;height:90px;margin-top:18px}
+.barras i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(var(--cyan),#2b3cc0);animation:subir 1s ease both}
+@keyframes subir{from{transform:scaleY(0);transform-origin:bottom}}
+section{padding:92px 0}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:600;letter-spacing:-.015em;max-width:22ch}
+.sub{color:var(--muted);margin-top:14px;max-width:60ch;font-size:17px}
+.grade{display:grid;gap:18px;margin-top:44px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.dor{border-left:3px solid var(--cyan);padding:4px 0 4px 18px}
+.dor b{display:block;margin-bottom:6px}
+.dor span,.card p,.passo p{color:var(--muted);font-size:15px}
+.cinza{background:var(--paper)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(21,26,69,.1)}
+.card svg{width:40px;height:40px;stroke:#1a7fb0;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.card h3,.passo h3{font-size:19px;margin-bottom:8px;font-weight:600}
+.escuro{background:var(--navy2);color:#fff}
+.escuro .sub,.escuro .passo p{color:#b9bee0}
+.passo{border-top:2px solid rgba(143,224,251,.35);padding-top:22px}
+.passo span{font-family:Sora,sans-serif;color:var(--cyan);font-size:14px;font-weight:600;display:block;margin-bottom:12px}
+.caso{border:2px dashed #c3cbe0;border-radius:18px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--muted)}
+.caso b{color:var(--ink);font-family:Sora,sans-serif;font-size:18px}
+.contato{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form{display:grid;gap:12px;background:#fff;color:var(--ink);padding:28px;border-radius:20px}
+label{font-size:13px;font-weight:600;display:grid;gap:5px}
+input,textarea,select{font:inherit;font-weight:400;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);width:100%}
+footer{background:var(--navy);color:#9aa0c8;font-size:14px;padding:36px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+ nav{display:none}header .btn{margin-left:auto}
+ .hero .wrap,.contato{grid-template-columns:1fr}
+ .hero .wrap{padding:64px 0 72px}
+ .g4,.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}
+ section{padding:64px 0}
+}
+@media(max-width:560px){.g4,.g2{grid-template-columns:1fr}header .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia para aprovação. Textos propostos; trechos entre [colchetes] dependem de informação da Resili.</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#topo">
+      <!-- redesenho provisório do símbolo; trocar pelo arquivo vetorial da marca -->
+      <svg width="30" height="40" viewBox="0 0 30 40" aria-hidden="true">
+        <path d="M22 1C10 10 9 22 17 30 14 20 14 10 22 1Z" fill="#fff"/>
+        <path d="M18 8c-6 9 8 13 3 22-2 4-6 7-10 9 6-7 7-10 5-15-3-6-3-11 2-16Z" fill="#37c3f0"/>
+        <path d="M2 20c9 1 27-4 24-9-1-2-4-2-6-1 8 0 2 8-18 10ZM4 25c8 2 22-1 22-7-4 5-12 7-22 7Z" fill="#fff"/>
+      </svg>RESILI
+    </a>
+    <nav>
+      <a href="#solucoes">Soluções</a><a href="#metodo">Como trabalhamos</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a><a href="#contato">Área do cliente</a>
+    </nav>
+    <a class="btn sm" href="#contato">Falar com a Resili</a>
+  </div>
+</header>
+
+<main id="topo">
+<div class="hero">
+  <svg class="ondas" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-50 480C250 520 420 180 700 260S1050 120 1260 60"/>
+    <path d="M-50 540C300 560 450 260 720 320S1060 220 1260 150"/>
+    <path d="M-50 420C200 440 400 90 690 190S1040 40 1260 -20"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <span class="tag">Sistemas · Aplicativos · Suporte</span>
+      <h1>Software sob medida para a sua empresa <em>não parar.</em></h1>
+      <p>Desenvolvemos, mantemos e damos suporte a sistemas e aplicativos que resolvem o trabalho do dia a dia e crescem junto com o negócio.</p>
+      <div class="acoes">
+        <a class="btn" href="#contato">Pedir um diagnóstico</a>
+        <a class="btn ghost" href="#solucoes">Ver soluções</a>
+      </div>
+    </div>
+    <div class="painel" aria-label="Ilustração de um painel de sistema">
+      <small>Ilustração · operação da sua empresa em um só lugar</small>
+      <div class="linha">Pedidos integrados ao financeiro <span class="ok">● no ar</span></div>
+      <div class="linha">Aplicativo da equipe em campo <span class="ok">● sincronizado</span></div>
+      <div class="linha">Relatórios sem planilha manual <span class="ok">● automático</span></div>
+      <div class="barras" aria-hidden="true"><i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:68%"></i><i style="height:84%"></i><i style="height:100%"></i></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>A sua empresa reconhece alguma destas situações?</h2>
+    <div class="grade g4">
+      <div class="dor"><b>Tudo em planilha</b><span>Informação repetida, versão errada e ninguém sabe qual número vale.</span></div>
+      <div class="dor"><b>Sistema antigo</b><span>Lento, sem celular e difícil de mudar quando o negócio muda.</span></div>
+      <div class="dor"><b>Sistemas que não conversam</b><span>A equipe digita a mesma coisa duas ou três vezes.</span></div>
+      <div class="dor"><b>Sem quem atenda</b><span>Quando para, falta suporte que conheça o sistema.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cinza" id="solucoes">
+  <div class="wrap">
+    <h2>Do primeiro desenho ao suporte no dia a dia</h2>
+    <div class="grade g2">
+      <article class="card"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 9h18"/></svg><h3>Sistemas sob medida</h3><p>Gestão, controle e portais web desenhados para o processo da sua empresa, e não o contrário.</p></article>
+      <article class="card"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><h3>Aplicativos</h3><p>Apps para clientes e equipes, no celular e no navegador, ligados ao seu sistema.</p></article>
+      <article class="card"><svg viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg><h3>Integrações e automação</h3><p>Conectamos sistemas, pagamentos e planilhas para acabar com a digitação repetida.</p></article>
+      <article class="card"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3.500 17.400a2.100 2.100 0 0 0 3 3l5.800-5.700a4 4 0 0 0 5.200-5.300l-2.700 2.700-3-3z"/></svg><h3>Manutenção e suporte</h3><p>Correções, melhorias e acompanhamento, inclusive de sistemas que outra equipe começou. [confirmar]</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="escuro" id="metodo">
+  <div class="wrap">
+    <h2>Você vê antes de pagar pelo código</h2>
+    <p class="sub">Um jeito de trabalhar em etapas curtas, para a empresa decidir com o produto na frente.</p>
+    <div class="grade g4">
+      <div class="passo"><span>01</span><h3>Diagnóstico</h3><p>Entendemos o processo, o problema e o que precisa ficar pronto primeiro.</p></div>
+      <div class="passo"><span>02</span><h3>Protótipo</h3><p>Telas navegáveis para aprovar antes de desenvolver.</p></div>
+      <div class="passo"><span>03</span><h3>Entregas curtas</h3><p>Partes funcionando em ciclos, com ajustes no caminho.</p></div>
+      <div class="passo"><span>04</span><h3>Suporte contínuo</h3><p>Acompanhamos o uso e evoluímos o que for preciso.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <h2>Projetos que já estão funcionando</h2>
+    <p class="sub">Problema, o que foi feito e o que mudou. Só entram casos reais e autorizados.</p>
+    <div class="grade g3">
+      <div class="caso"><b>[Projeto 1]</b>[Segmento · problema · resultado]</div>
+      <div class="caso"><b>[Projeto 2]</b>[Segmento · problema · resultado]</div>
+      <div class="caso"><b>[Projeto 3]</b>[Segmento · problema · resultado]</div>
+    </div>
+  </div>
+</section>
+
+<section class="escuro" id="contato">
+  <div class="wrap contato">
+    <div>
+      <h2>Conte o que está travando. A gente responde com um caminho.</h2>
+      <p class="sub">[Prazo de resposta] · [WhatsApp] · [e-mail] · [cidade]</p>
+    </div>
+    <form onsubmit="return false">
+      <label>Seu nome<input autocomplete="off"></label>
+      <label>Empresa<input autocomplete="off"></label>
+      <label>WhatsApp ou e-mail<input autocomplete="off"></label>
+      <label>Do que você precisa?<select><option>Sistema novo</option><option>Aplicativo</option><option>Integração ou automação</option><option>Manutenção de sistema existente</option></select></label>
+      <label>Conte em poucas linhas<textarea rows="3"></textarea></label>
+      <button class="btn" type="button">Enviar (desativado na prévia)</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>RESILI · Sistemas e aplicativos</span><span>© 2027 Resili · [CNPJ] · Privacidade</span></div></footer>
+</body>
+</html>
